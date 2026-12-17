@@ -1,0 +1,103 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+def sceneDir = providers.gradleProperty('spatialSceneDir').map { rootProject.file(it) }
+        .getOrElse(file('src/main/assets'))
+def manifestFile = new File(sceneDir, 'scene.json')
+if (!manifestFile.isFile()) {
+    throw new GradleException("Missing ${manifestFile}. Generate the scene using forge.py before building.")
+}
+def scene = new JsonSlurper().parseText(providers.fileContents(layout.projectDirectory.file(manifestFile.path)).asText.get())
+if (!(scene.window instanceof Map) || !(scene.window.title instanceof String) || scene.window.title.isBlank()) {
+    throw new GradleException('window.title must be a nonempty string.')
+}
+def size = scene.window.getOrDefault('size_m', [1.2, 0.8, 0.6])
+if (!(size instanceof List) || size.size() != 3 || !size.every { it instanceof Number && it.floatValue() > 0 && Float.isFinite(it.floatValue()) }) {
+    throw new GradleException('window.size_m must contain three positive finite dimensions in meters.')
+}
+if (!(scene.nodes instanceof List)) throw new GradleException('nodes must be an array.')
+def modelPaths = scene.nodes.findAll { it.mesh?.kind == 'glb' }.collect { it.mesh.path }.toSet()
+def exportRoot = sceneDir.canonicalFile.toPath()
+modelPaths.each { path ->
+    if (!(path instanceof String) || !path.matches('assets/([A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\\.glb') ||
+            path.split('/').any { it in ['.', '..'] }) {
+        throw new GradleException("Invalid packaged GLB path: ${path}")
+    }
+    def modelFile = new File(sceneDir, path).canonicalFile
+    if (!modelFile.toPath().startsWith(exportRoot) || !modelFile.isFile()) {
+        throw new GradleException("Missing or external GLB referenced by scene.json: ${path}")
+    }
+}
+
+// The generator can leave obsolete models. Ship only this manifest's dependencies.
+def stagedAssets = layout.buildDirectory.dir('generated/spatialScene/assets')
+def stageScene = tasks.register('stageSpatialScene', Sync) {
+    from(sceneDir) {
+        include 'scene.json', 'optics.bundle'
+        modelPaths.each { include it }
+    }
+    into(stagedAssets)
+    includeEmptyDirs = false
+}
+
+android {
+    namespace 'studio.solstice.globe'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'studio.solstice.globe'
+
+        minSdk 35
+        targetSdk 35
+        versionCode 1
+        versionName 'V1.0.0'
+        // Android string resource syntax uses quotes to protect whitespace and leading @ or ?.
+        def title = scene.window.title.replace('\\', '\\\\').replace('"', '\\"').replace("'", "\\'").replace('\n', '\\n')
+        resValue 'string', 'scene_title', '"' + title + '"'
+        manifestPlaceholders = [volumeSize: size.collect { new BigDecimal(it.toString()).stripTrailingZeros().toPlainString() }.join('x')]
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    sourceSets.main.assets.setSrcDirs([stagedAssets])
+    // The adb-only bench is excluded from every ordinary build, including debug APKs.
+    sourceSets.main.java.srcDir(providers.gradleProperty("solsticeProbe").isPresent() ? 'src/diagnostics/java' : 'src/standard/java')
+    androidResources { noCompress += ['glb'] }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions { jvmTarget = '11' }
+    buildFeatures { compose true }
+}
+
+tasks.named('preBuild').configure { dependsOn(stageScene) }
+
+dependencies {
+    implementation platform('com.pico.spatial:bom:6.3.4')
+    implementation 'com.pico.spatial.core:core'
+    implementation 'com.pico.spatial.ui:platform'
+    implementation 'com.pico.spatial.ui:foundation'
+    implementation 'com.pico.spatial.ui:design'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}
+
+// PICO SpatialUI supplies spatial-aware variants of these Compose modules.
+configurations.configureEach {
+    exclude group: 'androidx.compose.ui', module: 'ui'
+    exclude group: 'androidx.compose.ui', module: 'ui-graphics'
+    exclude group: 'androidx.compose.ui', module: 'ui-text'
+    exclude group: 'androidx.compose.foundation', module: 'foundation'
+}
+
+// Pose exports are inputs to check_flights.py, including after a Gradle clean.
+tasks.withType(Test).configureEach {
+    outputs.dir(layout.buildDirectory.dir("flight"))
+    minHeapSize = "32m"
+    maxHeapSize = "192m"
+    maxParallelForks = 1
+    jvmArgs '-XX:+UseSerialGC', '-XX:ActiveProcessorCount=3' 
+}

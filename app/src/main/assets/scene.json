@@ -1,0 +1,715 @@
+{
+  "schema_version": 1,
+  "window": {
+    "title": "桌上四季水晶球",
+    "size_m": [
+      0.91,
+      0.91,
+      0.91
+    ]
+  },
+  "nodes": [
+    {
+      "id": "atelier",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/atelier.glb"
+      }
+    },
+    {
+      "id": "guide",
+      "parent_id": null,
+      "selectable": true,
+      "transform": {
+        "position": [
+          0,
+          -0.407,
+          0.898
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/guide.glb"
+      }
+    },
+    {
+      "id": "key_winter",
+      "parent_id": null,
+      "selectable": true,
+      "transform": {
+        "position": [
+          0,
+          -0.233,
+          0.838
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/key_winter.glb"
+      }
+    },
+    {
+      "id": "key_spring",
+      "parent_id": null,
+      "selectable": true,
+      "transform": {
+        "position": [
+          0,
+          -0.233,
+          0.838
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/key_spring.glb"
+      }
+    },
+    {
+      "id": "key_summer",
+      "parent_id": null,
+      "selectable": true,
+      "transform": {
+        "position": [
+          0,
+          -0.233,
+          0.838
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/key_summer.glb"
+      }
+    },
+    {
+      "id": "key_autumn",
+      "parent_id": null,
+      "selectable": true,
+      "transform": {
+        "position": [
+          0,
+          -0.233,
+          0.838
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/key_autumn.glb"
+      }
+    },
+    {
+      "id": "crystal",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/crystal.glb"
+      }
+    },
+    {
+      "id": "mist",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/mist.glb"
+      }
+    },
+    {
+      "id": "particles",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/particles.glb"
+      }
+    },
+    {
+      "id": "sleigh",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/sleigh.glb"
+      }
+    },
+    {
+      "id": "silk",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/silk.glb"
+      }
+    },
+    {
+      "id": "whale",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/whale.glb"
+      }
+    },
+    {
+      "id": "owl",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/owl.glb"
+      }
+    },
+    {
+      "id": "parcel",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/parcel.glb"
+      }
+    },
+    {
+      "id": "oculus",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/oculus.glb"
+      }
+    },
+    {
+      "id": "dawn",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/dawn.glb"
+      }
+    },
+    {
+      "id": "lagoon",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/lagoon.glb"
+      }
+    },
+    {
+      "id": "harvest",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/harvest.glb"
+      }
+    },
+    {
+      "id": "vortex",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/vortex.glb"
+      }
+    },
+    {
+      "id": "prism",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/prism.glb"
+      }
+    },
+    {
+      "id": "vapour",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/vapour.glb"
+      }
+    },
+    {
+      "id": "orbital",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/orbital.glb"
+      }
+    },
+    {
+      "id": "winter",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/winter.glb"
+      }
+    },
+    {
+      "id": "spring",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/spring.glb"
+      }
+    },
+    {
+      "id": "summer",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/summer.glb"
+      }
+    },
+    {
+      "id": "autumn",
+      "parent_id": null,
+      "selectable": false,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": {
+        "kind": "glb",
+        "path": "assets/autumn.glb"
+      }
+    }
+  ]
+}

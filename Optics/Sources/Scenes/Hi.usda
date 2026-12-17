@@ -1,0 +1,1890 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    def Material "Lens"
+    {
+        asset inputs:StudioMap = @../Assets/Studio.png@
+        float inputs:Polish = 0.78
+        float2 inputs:Projection = (-0.384, -0.384)
+        float inputs:Wall = 0.018
+        asset inputs:FieldL = @../Assets/Clear.png@
+        asset inputs:FieldR = @../Assets/Clear.png@
+        float2 inputs:Offset = (0.0, -0.018)
+        asset inputs:GlareL = @../Assets/Clear.png@
+        asset inputs:GlareR = @../Assets/Clear.png@
+        float inputs:Active = 0.0
+        float inputs:Bloom = 9.0
+        float inputs:Lamp = 0.9
+        token outputs:mtlx:surface.connect = </Root/Lens/n116_UsdPreviewSurface_surfaceshader.outputs:out>
+        def Shader "n0_normal_vector3"
+        {
+            uniform token info:id = "ND_normal_vector3"
+            string inputs:space = "world"
+            float3 outputs:out
+        }
+        def Shader "n1__surface_view_direction"
+        {
+            uniform token info:id = "ND__surface_view_direction"
+            float3 outputs:out
+        }
+        def Shader "n2__surface_world_to_view"
+        {
+            uniform token info:id = "ND__surface_world_to_view"
+            matrix4d outputs:out
+        }
+        def Shader "n3_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n0_normal_vector3.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n4_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n0_normal_vector3.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n5_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n0_normal_vector3.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n6_combine4_vector4"
+        {
+            uniform token info:id = "ND_combine4_vector4"
+            float inputs:in1.connect = </Root/Lens/n3_extract_vector3.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n4_extract_vector3.outputs:out>
+            float inputs:in3.connect = </Root/Lens/n5_extract_vector3.outputs:out>
+            float inputs:in4 = 0.0
+            float4 outputs:out
+        }
+        def Shader "n7_multiply_matrix44_vector4"
+        {
+            uniform token info:id = "ND_multiply_matrix44_vector4"
+            matrix4d inputs:in1.connect = </Root/Lens/n2__surface_world_to_view.outputs:out>
+            float4 inputs:in2.connect = </Root/Lens/n6_combine4_vector4.outputs:out>
+            float4 outputs:out
+        }
+        def Shader "n8_extract_vector4"
+        {
+            uniform token info:id = "ND_extract_vector4"
+            float4 inputs:in.connect = </Root/Lens/n7_multiply_matrix44_vector4.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n9_extract_vector4"
+        {
+            uniform token info:id = "ND_extract_vector4"
+            float4 inputs:in.connect = </Root/Lens/n7_multiply_matrix44_vector4.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n10_extract_vector4"
+        {
+            uniform token info:id = "ND_extract_vector4"
+            float4 inputs:in.connect = </Root/Lens/n7_multiply_matrix44_vector4.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n11_combine3_vector3"
+        {
+            uniform token info:id = "ND_combine3_vector3"
+            float inputs:in1.connect = </Root/Lens/n8_extract_vector4.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n9_extract_vector4.outputs:out>
+            float inputs:in3.connect = </Root/Lens/n10_extract_vector4.outputs:out>
+            float3 outputs:out
+        }
+        def Shader "n12_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n1__surface_view_direction.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n13_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n1__surface_view_direction.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n14_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n1__surface_view_direction.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n15_combine4_vector4"
+        {
+            uniform token info:id = "ND_combine4_vector4"
+            float inputs:in1.connect = </Root/Lens/n12_extract_vector3.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n13_extract_vector3.outputs:out>
+            float inputs:in3.connect = </Root/Lens/n14_extract_vector3.outputs:out>
+            float inputs:in4 = 0.0
+            float4 outputs:out
+        }
+        def Shader "n16_multiply_matrix44_vector4"
+        {
+            uniform token info:id = "ND_multiply_matrix44_vector4"
+            matrix4d inputs:in1.connect = </Root/Lens/n2__surface_world_to_view.outputs:out>
+            float4 inputs:in2.connect = </Root/Lens/n15_combine4_vector4.outputs:out>
+            float4 outputs:out
+        }
+        def Shader "n17_extract_vector4"
+        {
+            uniform token info:id = "ND_extract_vector4"
+            float4 inputs:in.connect = </Root/Lens/n16_multiply_matrix44_vector4.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n18_extract_vector4"
+        {
+            uniform token info:id = "ND_extract_vector4"
+            float4 inputs:in.connect = </Root/Lens/n16_multiply_matrix44_vector4.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n19_extract_vector4"
+        {
+            uniform token info:id = "ND_extract_vector4"
+            float4 inputs:in.connect = </Root/Lens/n16_multiply_matrix44_vector4.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n20_combine3_vector3"
+        {
+            uniform token info:id = "ND_combine3_vector3"
+            float inputs:in1.connect = </Root/Lens/n17_extract_vector4.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n18_extract_vector4.outputs:out>
+            float inputs:in3.connect = </Root/Lens/n19_extract_vector4.outputs:out>
+            float3 outputs:out
+        }
+        def Shader "n21_crossproduct_vector3"
+        {
+            uniform token info:id = "ND_crossproduct_vector3"
+            float3 inputs:in1 = (0.0, 1.0, 0.0)
+            float3 inputs:in2.connect = </Root/Lens/n20_combine3_vector3.outputs:out>
+            float3 outputs:out
+        }
+        def Shader "n22_normalize_vector3"
+        {
+            uniform token info:id = "ND_normalize_vector3"
+            float3 inputs:in.connect = </Root/Lens/n21_crossproduct_vector3.outputs:out>
+            float3 outputs:out
+        }
+        def Shader "n23_crossproduct_vector3"
+        {
+            uniform token info:id = "ND_crossproduct_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n20_combine3_vector3.outputs:out>
+            float3 inputs:in2.connect = </Root/Lens/n22_normalize_vector3.outputs:out>
+            float3 outputs:out
+        }
+        def Shader "n24_dotproduct_vector3"
+        {
+            uniform token info:id = "ND_dotproduct_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n11_combine3_vector3.outputs:out>
+            float3 inputs:in2.connect = </Root/Lens/n22_normalize_vector3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n25_dotproduct_vector3"
+        {
+            uniform token info:id = "ND_dotproduct_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n11_combine3_vector3.outputs:out>
+            float3 inputs:in2.connect = </Root/Lens/n23_crossproduct_vector3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n26_dotproduct_vector3"
+        {
+            uniform token info:id = "ND_dotproduct_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n0_normal_vector3.outputs:out>
+            float3 inputs:in2.connect = </Root/Lens/n1__surface_view_direction.outputs:out>
+            float outputs:out
+        }
+        def Shader "n27_clamp_float"
+        {
+            uniform token info:id = "ND_clamp_float"
+            float inputs:in.connect = </Root/Lens/n26_dotproduct_vector3.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 1.0
+            float outputs:out
+        }
+        def Shader "n28_combine2_vector2"
+        {
+            uniform token info:id = "ND_combine2_vector2"
+            float inputs:in1.connect = </Root/Lens/n24_dotproduct_vector3.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n25_dotproduct_vector3.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n29_multiply_vector2"
+        {
+            uniform token info:id = "ND_multiply_vector2"
+            float2 inputs:in1.connect = </Root/Lens/n28_combine2_vector2.outputs:out>
+            float2 inputs:in2 = (0.497, 0.497)
+            float2 outputs:out
+        }
+        def Shader "n30_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/Lens/n29_multiply_vector2.outputs:out>
+            float2 inputs:in2 = (0.5, 0.5)
+            float2 outputs:out
+        }
+        def Shader "n31_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/Lens.inputs:StudioMap>
+            float2 inputs:texcoord.connect = </Root/Lens/n30_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n32_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n27_clamp_float.outputs:out>
+            float inputs:in2 = -1.0
+            float outputs:out
+        }
+        def Shader "n33_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n32_multiply_float.outputs:out>
+            float inputs:in2 = 1.0
+            float outputs:out
+        }
+        def Shader "n34_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n27_clamp_float.outputs:out>
+            float inputs:in2 = -1.0
+            float outputs:out
+        }
+        def Shader "n35_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n34_multiply_float.outputs:out>
+            float inputs:in2 = 1.0
+            float outputs:out
+        }
+        def Shader "n36_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n33_add_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n35_add_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n37_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n36_multiply_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n36_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n38_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/Lens/n31_image_color3.outputs:out>
+            float inputs:in2.connect = </Root/Lens.inputs:Polish>
+            color3f outputs:out
+        }
+        def Shader "n39_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n20_combine3_vector3.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n40_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n20_combine3_vector3.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n41_combine2_vector2"
+        {
+            uniform token info:id = "ND_combine2_vector2"
+            float inputs:in1.connect = </Root/Lens/n39_extract_vector3.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n40_extract_vector3.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n42_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n20_combine3_vector3.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n43_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/Lens/n42_extract_vector3.outputs:out>
+            float inputs:in2 = 0.08
+            float outputs:out
+        }
+        def Shader "n44_divide_vector2FA"
+        {
+            uniform token info:id = "ND_divide_vector2FA"
+            float2 inputs:in1.connect = </Root/Lens/n41_combine2_vector2.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n43_max_float.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n45_multiply_vector2"
+        {
+            uniform token info:id = "ND_multiply_vector2"
+            float2 inputs:in1.connect = </Root/Lens/n44_divide_vector2FA.outputs:out>
+            float2 inputs:in2.connect = </Root/Lens.inputs:Projection>
+            float2 outputs:out
+        }
+        def Shader "n46_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/Lens/n45_multiply_vector2.outputs:out>
+            float2 inputs:in2 = (0.5, 0.5)
+            float2 outputs:out
+        }
+        def Shader "n47_multiply_vector3FA"
+        {
+            uniform token info:id = "ND_multiply_vector3FA"
+            float3 inputs:in1.connect = </Root/Lens/n20_combine3_vector3.outputs:out>
+            float inputs:in2 = -1.0
+            float3 outputs:out
+        }
+        def Shader "n48_refract_vector3"
+        {
+            uniform token info:id = "ND_refract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n47_multiply_vector3FA.outputs:out>
+            float3 inputs:normal.connect = </Root/Lens/n11_combine3_vector3.outputs:out>
+            float inputs:eta = 0.6622516556291391
+            float3 outputs:out
+        }
+        def Shader "n49_add_vector3"
+        {
+            uniform token info:id = "ND_add_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n48_refract_vector3.outputs:out>
+            float3 inputs:in2.connect = </Root/Lens/n20_combine3_vector3.outputs:out>
+            float3 outputs:out
+        }
+        def Shader "n50_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n49_add_vector3.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n51_extract_vector3"
+        {
+            uniform token info:id = "ND_extract_vector3"
+            float3 inputs:in.connect = </Root/Lens/n49_add_vector3.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n52_combine2_vector2"
+        {
+            uniform token info:id = "ND_combine2_vector2"
+            float inputs:in1.connect = </Root/Lens/n50_extract_vector3.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n51_extract_vector3.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n53_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/Lens/n52_combine2_vector2.outputs:out>
+            float inputs:in2.connect = </Root/Lens.inputs:Wall>
+            float2 outputs:out
+        }
+        def Shader "n54_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n36_multiply_float.outputs:out>
+            float inputs:in2 = 0.18
+            float outputs:out
+        }
+        def Shader "n55_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/Lens/n53_multiply_vector2FA.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n54_add_float.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n56_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/Lens/n46_add_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/Lens/n55_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n57_image_color4"
+        {
+            uniform token info:id = "ND_image_color4"
+            asset inputs:file.connect = </Root/Lens.inputs:FieldL>
+            float2 inputs:texcoord.connect = </Root/Lens/n56_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color4f outputs:out
+        }
+        def Shader "n58_image_color4"
+        {
+            uniform token info:id = "ND_image_color4"
+            asset inputs:file.connect = </Root/Lens.inputs:FieldR>
+            float2 inputs:texcoord.connect = </Root/Lens/n56_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color4f outputs:out
+        }
+        def Shader "n59__geometry_switch_cameraindex_color4"
+        {
+            uniform token info:id = "ND__geometry_switch_cameraindex_color4"
+            color4f inputs:left.connect = </Root/Lens/n57_image_color4.outputs:out>
+            color4f inputs:right.connect = </Root/Lens/n58_image_color4.outputs:out>
+            color4f inputs:mono.connect = </Root/Lens/n57_image_color4.outputs:out>
+            color4f outputs:out
+        }
+        def Shader "n60_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/Lens/n46_add_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/Lens.inputs:Offset>
+            float2 outputs:out
+        }
+        def Shader "n61_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/Lens.inputs:GlareL>
+            float2 inputs:texcoord.connect = </Root/Lens/n60_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n62_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/Lens.inputs:GlareR>
+            float2 inputs:texcoord.connect = </Root/Lens/n60_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n63__geometry_switch_cameraindex_color3"
+        {
+            uniform token info:id = "ND__geometry_switch_cameraindex_color3"
+            color3f inputs:left.connect = </Root/Lens/n61_image_color3.outputs:out>
+            color3f inputs:right.connect = </Root/Lens/n62_image_color3.outputs:out>
+            color3f inputs:mono.connect = </Root/Lens/n61_image_color3.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n64_extract_color4"
+        {
+            uniform token info:id = "ND_extract_color4"
+            color4f inputs:in.connect = </Root/Lens/n59__geometry_switch_cameraindex_color4.outputs:out>
+            int inputs:index = 3
+            float outputs:out
+        }
+        def Shader "n65_clamp_float"
+        {
+            uniform token info:id = "ND_clamp_float"
+            float inputs:in.connect = </Root/Lens/n64_extract_color4.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 1.0
+            float outputs:out
+        }
+        def Shader "n66_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n65_clamp_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n36_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n67_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n66_multiply_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens.inputs:Active>
+            float outputs:out
+        }
+        def Shader "n68_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n67_multiply_float.outputs:out>
+            float inputs:in2 = 0.62
+            float outputs:out
+        }
+        def Shader "n69_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/Lens/n63__geometry_switch_cameraindex_color3.outputs:out>
+            float inputs:in2.connect = </Root/Lens.inputs:Bloom>
+            color3f outputs:out
+        }
+        def Shader "n70_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/Lens/n69_multiply_color3FA.outputs:out>
+            float inputs:in2.connect = </Root/Lens.inputs:Active>
+            color3f outputs:out
+        }
+        def Shader "n71_position_vector3"
+        {
+            uniform token info:id = "ND_position_vector3"
+            string inputs:space = "object"
+            float3 outputs:out
+        }
+        def Shader "n72_subtract_vector3"
+        {
+            uniform token info:id = "ND_subtract_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n71_position_vector3.outputs:out>
+            float3 inputs:in2 = (0.251, 0.267, 0.678)
+            float3 outputs:out
+        }
+        def Shader "n73_dotproduct_vector3"
+        {
+            uniform token info:id = "ND_dotproduct_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n72_subtract_vector3.outputs:out>
+            float3 inputs:in2.connect = </Root/Lens/n72_subtract_vector3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n74_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n73_dotproduct_vector3.outputs:out>
+            float inputs:in2 = 14.0
+            float outputs:out
+        }
+        def Shader "n75_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n74_multiply_float.outputs:out>
+            float inputs:in2 = 1.0
+            float outputs:out
+        }
+        def Shader "n76_divide_float"
+        {
+            uniform token info:id = "ND_divide_float"
+            float inputs:in1 = 1.0
+            float inputs:in2.connect = </Root/Lens/n75_add_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n77_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n76_divide_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n76_divide_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n78_subtract_vector3"
+        {
+            uniform token info:id = "ND_subtract_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n71_position_vector3.outputs:out>
+            float3 inputs:in2 = (-0.251, 0.267, 0.678)
+            float3 outputs:out
+        }
+        def Shader "n79_dotproduct_vector3"
+        {
+            uniform token info:id = "ND_dotproduct_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n78_subtract_vector3.outputs:out>
+            float3 inputs:in2.connect = </Root/Lens/n78_subtract_vector3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n80_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n79_dotproduct_vector3.outputs:out>
+            float inputs:in2 = 14.0
+            float outputs:out
+        }
+        def Shader "n81_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n80_multiply_float.outputs:out>
+            float inputs:in2 = 1.0
+            float outputs:out
+        }
+        def Shader "n82_divide_float"
+        {
+            uniform token info:id = "ND_divide_float"
+            float inputs:in1 = 1.0
+            float inputs:in2.connect = </Root/Lens/n81_add_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n83_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n82_divide_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n82_divide_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n84_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n77_multiply_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n83_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n85_subtract_vector3"
+        {
+            uniform token info:id = "ND_subtract_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n71_position_vector3.outputs:out>
+            float3 inputs:in2 = (-0.465, 0.78, 0.296)
+            float3 outputs:out
+        }
+        def Shader "n86_dotproduct_vector3"
+        {
+            uniform token info:id = "ND_dotproduct_vector3"
+            float3 inputs:in1.connect = </Root/Lens/n85_subtract_vector3.outputs:out>
+            float3 inputs:in2.connect = </Root/Lens/n85_subtract_vector3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n87_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n86_dotproduct_vector3.outputs:out>
+            float inputs:in2 = 11.0
+            float outputs:out
+        }
+        def Shader "n88_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n87_multiply_float.outputs:out>
+            float inputs:in2 = 1.0
+            float outputs:out
+        }
+        def Shader "n89_divide_float"
+        {
+            uniform token info:id = "ND_divide_float"
+            float inputs:in1 = 1.0
+            float inputs:in2.connect = </Root/Lens/n88_add_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n90_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n89_divide_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n89_divide_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n91_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n90_multiply_float.outputs:out>
+            float inputs:in2 = 0.31
+            float outputs:out
+        }
+        def Shader "n92_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n84_add_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n91_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n93_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n92_add_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens.inputs:Lamp>
+            float outputs:out
+        }
+        def Shader "n94_convert_float_color3"
+        {
+            uniform token info:id = "ND_convert_float_color3"
+            float inputs:in.connect = </Root/Lens/n93_multiply_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n95_multiply_color3"
+        {
+            uniform token info:id = "ND_multiply_color3"
+            color3f inputs:in1.connect = </Root/Lens/n94_convert_float_color3.outputs:out>
+            color3f inputs:in2 = (1.26, 0.46, 0.085)
+            color3f outputs:out
+        }
+        def Shader "n96_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/Lens/n38_multiply_color3FA.outputs:out>
+            color3f inputs:in2.connect = </Root/Lens/n70_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n97_convert_color4_color3"
+        {
+            uniform token info:id = "ND_convert_color4_color3"
+            color4f inputs:in.connect = </Root/Lens/n59__geometry_switch_cameraindex_color4.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n98_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/Lens/n97_convert_color4_color3.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n68_multiply_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n99_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/Lens/n96_add_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/Lens/n98_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n100_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/Lens/n99_add_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/Lens/n95_multiply_color3.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n101_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n36_multiply_float.outputs:out>
+            float inputs:in2 = 0.08
+            float outputs:out
+        }
+        def Shader "n102_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n37_multiply_float.outputs:out>
+            float inputs:in2 = 0.12
+            float outputs:out
+        }
+        def Shader "n103_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n101_multiply_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n102_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n104_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n103_add_float.outputs:out>
+            float inputs:in2 = 0.028
+            float outputs:out
+        }
+        def Shader "n105_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n104_add_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n68_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n106_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/Lens/n38_multiply_color3FA.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n107_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/Lens/n38_multiply_color3FA.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n108_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/Lens/n106_extract_color3.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n107_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n109_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/Lens/n38_multiply_color3FA.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n110_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/Lens/n108_max_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n109_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n111_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n110_max_float.outputs:out>
+            float inputs:in2 = 0.16
+            float outputs:out
+        }
+        def Shader "n112_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n105_add_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n111_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n113_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Lens/n93_multiply_float.outputs:out>
+            float inputs:in2 = 0.27
+            float outputs:out
+        }
+        def Shader "n114_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Lens/n112_add_float.outputs:out>
+            float inputs:in2.connect = </Root/Lens/n113_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n115_clamp_float"
+        {
+            uniform token info:id = "ND_clamp_float"
+            float inputs:in.connect = </Root/Lens/n114_add_float.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 1.0
+            float outputs:out
+        }
+        def Shader "n116_UsdPreviewSurface_surfaceshader"
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            color3f inputs:diffuseColor = (0.06, 0.096, 0.12)
+            color3f inputs:emissiveColor.connect = </Root/Lens/n100_add_color3.outputs:out>
+            float inputs:opacity.connect = </Root/Lens/n115_clamp_float.outputs:out>
+            float inputs:metallic = 0.015
+            float inputs:roughness = 0.155
+            float inputs:ior = 1.51
+            token outputs:out
+        }
+    }
+    def Sphere "SampleLens" (prepend apiSchemas = ["MaterialBindingAPI"])
+    {
+        rel material:binding = </Root/Lens>
+        double radius = 0.001
+    }
+    def Material "Edge"
+    {
+        float inputs:Cut = 0.5
+        color3f inputs:Hue = (0.3, 1.0, 2.0)
+        token outputs:mtlx:surface.connect = </Root/Edge/n14__unlit_surfaceshader.outputs:out>
+        def Shader "n0_geomcolor_color4"
+        {
+            uniform token info:id = "ND_geomcolor_color4"
+            int inputs:index = 0
+            color4f outputs:out
+        }
+        def Shader "n1_extract_color4"
+        {
+            uniform token info:id = "ND_extract_color4"
+            color4f inputs:in.connect = </Root/Edge/n0_geomcolor_color4.outputs:out>
+            int inputs:index = 3
+            float outputs:out
+        }
+        def Shader "n2_subtract_float"
+        {
+            uniform token info:id = "ND_subtract_float"
+            float inputs:in1.connect = </Root/Edge/n1_extract_color4.outputs:out>
+            float inputs:in2.connect = </Root/Edge.inputs:Cut>
+            float outputs:out
+        }
+        def Shader "n3_absval_float"
+        {
+            uniform token info:id = "ND_absval_float"
+            float inputs:in.connect = </Root/Edge/n2_subtract_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n4_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/Edge/n3_absval_float.outputs:out>
+            float inputs:low = 0.001
+            float inputs:high = 0.012
+            float outputs:out
+        }
+        def Shader "n5_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Edge/n4_smoothstep_float.outputs:out>
+            float inputs:in2 = -1.0
+            float outputs:out
+        }
+        def Shader "n6_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Edge/n5_multiply_float.outputs:out>
+            float inputs:in2 = 1.0
+            float outputs:out
+        }
+        def Shader "n7_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/Edge/n3_absval_float.outputs:out>
+            float inputs:low = 0.001
+            float inputs:high = 0.041
+            float outputs:out
+        }
+        def Shader "n8_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Edge/n7_smoothstep_float.outputs:out>
+            float inputs:in2 = -1.0
+            float outputs:out
+        }
+        def Shader "n9_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Edge/n8_multiply_float.outputs:out>
+            float inputs:in2 = 1.0
+            float outputs:out
+        }
+        def Shader "n10_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Edge/n6_add_float.outputs:out>
+            float inputs:in2 = 0.86
+            float outputs:out
+        }
+        def Shader "n11_multiply_float"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/Edge/n9_add_float.outputs:out>
+            float inputs:in2 = 0.28
+            float outputs:out
+        }
+        def Shader "n12_add_float"
+        {
+            uniform token info:id = "ND_add_float"
+            float inputs:in1.connect = </Root/Edge/n10_multiply_float.outputs:out>
+            float inputs:in2.connect = </Root/Edge/n11_multiply_float.outputs:out>
+            float outputs:out
+        }
+        def Shader "n13_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/Edge.inputs:Hue>
+            float inputs:in2.connect = </Root/Edge/n12_add_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n14__unlit_surfaceshader"
+        {
+            uniform token info:id = "ND__unlit_surfaceshader"
+            color3f inputs:color.connect = </Root/Edge/n13_multiply_color3FA.outputs:out>
+            bool inputs:applyPostProcessToneMap = true
+            token outputs:out
+        }
+    }
+    def Sphere "SampleEdge" (prepend apiSchemas = ["MaterialBindingAPI"])
+    {
+        rel material:binding = </Root/Edge>
+        double radius = 0.001
+    }
+    def Material "BrightX"
+    {
+        asset inputs:Radiance = @../Assets/Clear.png@
+        float2 inputs:Delta = (0.002232142857142857, 0.0)
+        token outputs:mtlx:surface.connect = </Root/BrightX/n86__unlit_surfaceshader.outputs:out>
+        def Shader "n0_texcoord_vector2"
+        {
+            uniform token info:id = "ND_texcoord_vector2"
+            int inputs:index = 0
+            float2 outputs:out
+        }
+        def Shader "n1_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/BrightX.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/BrightX/n0_texcoord_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n2_clamp_color3FA"
+        {
+            uniform token info:id = "ND_clamp_color3FA"
+            color3f inputs:in.connect = </Root/BrightX/n1_image_color3.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 5.0
+            color3f outputs:out
+        }
+        def Shader "n3_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n2_clamp_color3FA.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n4_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n2_clamp_color3FA.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n5_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n3_extract_color3.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n4_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n6_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n2_clamp_color3FA.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n7_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n5_max_float.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n6_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n8_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/BrightX/n7_max_float.outputs:out>
+            float inputs:low = 0.86
+            float inputs:high = 1.46
+            float outputs:out
+        }
+        def Shader "n9_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n2_clamp_color3FA.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n8_smoothstep_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n10_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n9_multiply_color3FA.outputs:out>
+            float inputs:in2 = 0.232
+            color3f outputs:out
+        }
+        def Shader "n11_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/BrightX.inputs:Delta>
+            float inputs:in2 = 1.38
+            float2 outputs:out
+        }
+        def Shader "n12_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/BrightX/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/BrightX/n11_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n13_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/BrightX.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/BrightX/n12_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n14_clamp_color3FA"
+        {
+            uniform token info:id = "ND_clamp_color3FA"
+            color3f inputs:in.connect = </Root/BrightX/n13_image_color3.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 5.0
+            color3f outputs:out
+        }
+        def Shader "n15_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n14_clamp_color3FA.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n16_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n14_clamp_color3FA.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n17_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n15_extract_color3.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n16_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n18_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n14_clamp_color3FA.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n19_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n17_max_float.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n18_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n20_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/BrightX/n19_max_float.outputs:out>
+            float inputs:low = 0.86
+            float inputs:high = 1.46
+            float outputs:out
+        }
+        def Shader "n21_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n14_clamp_color3FA.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n20_smoothstep_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n22_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/BrightX.inputs:Delta>
+            float inputs:in2 = -1.38
+            float2 outputs:out
+        }
+        def Shader "n23_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/BrightX/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/BrightX/n22_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n24_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/BrightX.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/BrightX/n23_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n25_clamp_color3FA"
+        {
+            uniform token info:id = "ND_clamp_color3FA"
+            color3f inputs:in.connect = </Root/BrightX/n24_image_color3.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 5.0
+            color3f outputs:out
+        }
+        def Shader "n26_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n25_clamp_color3FA.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n27_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n25_clamp_color3FA.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n28_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n26_extract_color3.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n27_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n29_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n25_clamp_color3FA.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n30_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n28_max_float.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n29_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n31_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/BrightX/n30_max_float.outputs:out>
+            float inputs:low = 0.86
+            float inputs:high = 1.46
+            float outputs:out
+        }
+        def Shader "n32_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n25_clamp_color3FA.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n31_smoothstep_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n33_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/BrightX/n21_multiply_color3FA.outputs:out>
+            color3f inputs:in2.connect = </Root/BrightX/n32_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n34_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n33_add_color3.outputs:out>
+            float inputs:in2 = 0.228
+            color3f outputs:out
+        }
+        def Shader "n35_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/BrightX/n10_multiply_color3FA.outputs:out>
+            color3f inputs:in2.connect = </Root/BrightX/n34_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n36_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/BrightX.inputs:Delta>
+            float inputs:in2 = 3.22
+            float2 outputs:out
+        }
+        def Shader "n37_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/BrightX/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/BrightX/n36_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n38_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/BrightX.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/BrightX/n37_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n39_clamp_color3FA"
+        {
+            uniform token info:id = "ND_clamp_color3FA"
+            color3f inputs:in.connect = </Root/BrightX/n38_image_color3.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 5.0
+            color3f outputs:out
+        }
+        def Shader "n40_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n39_clamp_color3FA.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n41_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n39_clamp_color3FA.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n42_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n40_extract_color3.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n41_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n43_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n39_clamp_color3FA.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n44_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n42_max_float.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n43_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n45_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/BrightX/n44_max_float.outputs:out>
+            float inputs:low = 0.86
+            float inputs:high = 1.46
+            float outputs:out
+        }
+        def Shader "n46_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n39_clamp_color3FA.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n45_smoothstep_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n47_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/BrightX.inputs:Delta>
+            float inputs:in2 = -3.22
+            float2 outputs:out
+        }
+        def Shader "n48_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/BrightX/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/BrightX/n47_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n49_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/BrightX.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/BrightX/n48_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n50_clamp_color3FA"
+        {
+            uniform token info:id = "ND_clamp_color3FA"
+            color3f inputs:in.connect = </Root/BrightX/n49_image_color3.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 5.0
+            color3f outputs:out
+        }
+        def Shader "n51_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n50_clamp_color3FA.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n52_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n50_clamp_color3FA.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n53_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n51_extract_color3.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n52_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n54_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n50_clamp_color3FA.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n55_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n53_max_float.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n54_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n56_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/BrightX/n55_max_float.outputs:out>
+            float inputs:low = 0.86
+            float inputs:high = 1.46
+            float outputs:out
+        }
+        def Shader "n57_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n50_clamp_color3FA.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n56_smoothstep_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n58_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/BrightX/n46_multiply_color3FA.outputs:out>
+            color3f inputs:in2.connect = </Root/BrightX/n57_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n59_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n58_add_color3.outputs:out>
+            float inputs:in2 = 0.112
+            color3f outputs:out
+        }
+        def Shader "n60_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/BrightX/n35_add_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/BrightX/n59_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n61_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/BrightX.inputs:Delta>
+            float inputs:in2 = 6.4
+            float2 outputs:out
+        }
+        def Shader "n62_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/BrightX/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/BrightX/n61_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n63_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/BrightX.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/BrightX/n62_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n64_clamp_color3FA"
+        {
+            uniform token info:id = "ND_clamp_color3FA"
+            color3f inputs:in.connect = </Root/BrightX/n63_image_color3.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 5.0
+            color3f outputs:out
+        }
+        def Shader "n65_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n64_clamp_color3FA.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n66_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n64_clamp_color3FA.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n67_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n65_extract_color3.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n66_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n68_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n64_clamp_color3FA.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n69_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n67_max_float.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n68_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n70_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/BrightX/n69_max_float.outputs:out>
+            float inputs:low = 0.86
+            float inputs:high = 1.46
+            float outputs:out
+        }
+        def Shader "n71_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n64_clamp_color3FA.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n70_smoothstep_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n72_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/BrightX.inputs:Delta>
+            float inputs:in2 = -6.4
+            float2 outputs:out
+        }
+        def Shader "n73_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/BrightX/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/BrightX/n72_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n74_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/BrightX.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/BrightX/n73_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n75_clamp_color3FA"
+        {
+            uniform token info:id = "ND_clamp_color3FA"
+            color3f inputs:in.connect = </Root/BrightX/n74_image_color3.outputs:out>
+            float inputs:low = 0.0
+            float inputs:high = 5.0
+            color3f outputs:out
+        }
+        def Shader "n76_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n75_clamp_color3FA.outputs:out>
+            int inputs:index = 0
+            float outputs:out
+        }
+        def Shader "n77_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n75_clamp_color3FA.outputs:out>
+            int inputs:index = 1
+            float outputs:out
+        }
+        def Shader "n78_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n76_extract_color3.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n77_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n79_extract_color3"
+        {
+            uniform token info:id = "ND_extract_color3"
+            color3f inputs:in.connect = </Root/BrightX/n75_clamp_color3FA.outputs:out>
+            int inputs:index = 2
+            float outputs:out
+        }
+        def Shader "n80_max_float"
+        {
+            uniform token info:id = "ND_max_float"
+            float inputs:in1.connect = </Root/BrightX/n78_max_float.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n79_extract_color3.outputs:out>
+            float outputs:out
+        }
+        def Shader "n81_smoothstep_float"
+        {
+            uniform token info:id = "ND_smoothstep_float"
+            float inputs:in.connect = </Root/BrightX/n80_max_float.outputs:out>
+            float inputs:low = 0.86
+            float inputs:high = 1.46
+            float outputs:out
+        }
+        def Shader "n82_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n75_clamp_color3FA.outputs:out>
+            float inputs:in2.connect = </Root/BrightX/n81_smoothstep_float.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n83_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/BrightX/n71_multiply_color3FA.outputs:out>
+            color3f inputs:in2.connect = </Root/BrightX/n82_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n84_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/BrightX/n83_add_color3.outputs:out>
+            float inputs:in2 = 0.044
+            color3f outputs:out
+        }
+        def Shader "n85_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/BrightX/n60_add_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/BrightX/n84_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n86__unlit_surfaceshader"
+        {
+            uniform token info:id = "ND__unlit_surfaceshader"
+            color3f inputs:color.connect = </Root/BrightX/n85_add_color3.outputs:out>
+            bool inputs:applyPostProcessToneMap = false
+            token outputs:out
+        }
+    }
+    def Sphere "SampleBrightX" (prepend apiSchemas = ["MaterialBindingAPI"])
+    {
+        rel material:binding = </Root/BrightX>
+        double radius = 0.001
+    }
+    def Material "SoftY"
+    {
+        asset inputs:Radiance = @../Assets/Clear.png@
+        float2 inputs:Delta = (0.0, 0.002232142857142857)
+        token outputs:mtlx:surface.connect = </Root/SoftY/n30__unlit_surfaceshader.outputs:out>
+        def Shader "n0_texcoord_vector2"
+        {
+            uniform token info:id = "ND_texcoord_vector2"
+            int inputs:index = 0
+            float2 outputs:out
+        }
+        def Shader "n1_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/SoftY.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/SoftY/n0_texcoord_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n2_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/SoftY/n1_image_color3.outputs:out>
+            float inputs:in2 = 0.232
+            color3f outputs:out
+        }
+        def Shader "n3_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/SoftY.inputs:Delta>
+            float inputs:in2 = 1.38
+            float2 outputs:out
+        }
+        def Shader "n4_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/SoftY/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/SoftY/n3_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n5_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/SoftY.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/SoftY/n4_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n6_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/SoftY.inputs:Delta>
+            float inputs:in2 = -1.38
+            float2 outputs:out
+        }
+        def Shader "n7_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/SoftY/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/SoftY/n6_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n8_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/SoftY.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/SoftY/n7_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n9_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/SoftY/n5_image_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/SoftY/n8_image_color3.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n10_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/SoftY/n9_add_color3.outputs:out>
+            float inputs:in2 = 0.228
+            color3f outputs:out
+        }
+        def Shader "n11_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/SoftY/n2_multiply_color3FA.outputs:out>
+            color3f inputs:in2.connect = </Root/SoftY/n10_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n12_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/SoftY.inputs:Delta>
+            float inputs:in2 = 3.22
+            float2 outputs:out
+        }
+        def Shader "n13_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/SoftY/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/SoftY/n12_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n14_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/SoftY.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/SoftY/n13_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n15_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/SoftY.inputs:Delta>
+            float inputs:in2 = -3.22
+            float2 outputs:out
+        }
+        def Shader "n16_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/SoftY/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/SoftY/n15_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n17_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/SoftY.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/SoftY/n16_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n18_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/SoftY/n14_image_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/SoftY/n17_image_color3.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n19_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/SoftY/n18_add_color3.outputs:out>
+            float inputs:in2 = 0.112
+            color3f outputs:out
+        }
+        def Shader "n20_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/SoftY/n11_add_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/SoftY/n19_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n21_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/SoftY.inputs:Delta>
+            float inputs:in2 = 6.4
+            float2 outputs:out
+        }
+        def Shader "n22_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/SoftY/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/SoftY/n21_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n23_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/SoftY.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/SoftY/n22_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n24_multiply_vector2FA"
+        {
+            uniform token info:id = "ND_multiply_vector2FA"
+            float2 inputs:in1.connect = </Root/SoftY.inputs:Delta>
+            float inputs:in2 = -6.4
+            float2 outputs:out
+        }
+        def Shader "n25_add_vector2"
+        {
+            uniform token info:id = "ND_add_vector2"
+            float2 inputs:in1.connect = </Root/SoftY/n0_texcoord_vector2.outputs:out>
+            float2 inputs:in2.connect = </Root/SoftY/n24_multiply_vector2FA.outputs:out>
+            float2 outputs:out
+        }
+        def Shader "n26_image_color3"
+        {
+            uniform token info:id = "ND_image_color3"
+            asset inputs:file.connect = </Root/SoftY.inputs:Radiance>
+            float2 inputs:texcoord.connect = </Root/SoftY/n25_add_vector2.outputs:out>
+            string inputs:uaddressmode = "clamp"
+            string inputs:vaddressmode = "clamp"
+            string inputs:filtertype = "linear"
+            color3f outputs:out
+        }
+        def Shader "n27_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/SoftY/n23_image_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/SoftY/n26_image_color3.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n28_multiply_color3FA"
+        {
+            uniform token info:id = "ND_multiply_color3FA"
+            color3f inputs:in1.connect = </Root/SoftY/n27_add_color3.outputs:out>
+            float inputs:in2 = 0.044
+            color3f outputs:out
+        }
+        def Shader "n29_add_color3"
+        {
+            uniform token info:id = "ND_add_color3"
+            color3f inputs:in1.connect = </Root/SoftY/n20_add_color3.outputs:out>
+            color3f inputs:in2.connect = </Root/SoftY/n28_multiply_color3FA.outputs:out>
+            color3f outputs:out
+        }
+        def Shader "n30__unlit_surfaceshader"
+        {
+            uniform token info:id = "ND__unlit_surfaceshader"
+            color3f inputs:color.connect = </Root/SoftY/n29_add_color3.outputs:out>
+            bool inputs:applyPostProcessToneMap = false
+            token outputs:out
+        }
+    }
+    def Sphere "SampleSoftY" (prepend apiSchemas = ["MaterialBindingAPI"])
+    {
+        rel material:binding = </Root/SoftY>
+        double radius = 0.001
+    }
+}

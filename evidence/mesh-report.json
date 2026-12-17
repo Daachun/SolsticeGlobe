@@ -1,0 +1,158 @@
+{
+  "atelier": {
+    "triangles": 51856,
+    "masked": 0,
+    "pbr_maps": 3,
+    "bytes": 2193448
+  },
+  "guide": {
+    "triangles": 1228,
+    "masked": 0,
+    "pbr_maps": 2,
+    "bytes": 546040
+  },
+  "key_winter": {
+    "triangles": 4032,
+    "masked": 0,
+    "pbr_maps": 2,
+    "bytes": 641152
+  },
+  "key_spring": {
+    "triangles": 5624,
+    "masked": 0,
+    "pbr_maps": 2,
+    "bytes": 689992
+  },
+  "key_summer": {
+    "triangles": 3912,
+    "masked": 0,
+    "pbr_maps": 2,
+    "bytes": 636980
+  },
+  "key_autumn": {
+    "triangles": 3182,
+    "masked": 0,
+    "pbr_maps": 2,
+    "bytes": 617856
+  },
+  "crystal": {
+    "triangles": 16592,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 409172
+  },
+  "mist": {
+    "triangles": 624,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 18248
+  },
+  "particles": {
+    "triangles": 768,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 26356
+  },
+  "sleigh": {
+    "triangles": 19188,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 573136
+  },
+  "silk": {
+    "triangles": 10304,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 604884
+  },
+  "whale": {
+    "triangles": 7356,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 214520
+  },
+  "owl": {
+    "triangles": 19828,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 554256
+  },
+  "parcel": {
+    "triangles": 820,
+    "masked": 0,
+    "pbr_maps": 1,
+    "bytes": 532660
+  },
+  "oculus": {
+    "triangles": 96,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 4628
+  },
+  "dawn": {
+    "triangles": 8896,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 291108
+  },
+  "lagoon": {
+    "triangles": 9968,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 321156
+  },
+  "harvest": {
+    "triangles": 8896,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 290508
+  },
+  "vortex": {
+    "triangles": 6668,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 202976
+  },
+  "prism": {
+    "triangles": 224,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 21160
+  },
+  "vapour": {
+    "triangles": 324,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 10276
+  },
+  "orbital": {
+    "triangles": 25132,
+    "masked": 0,
+    "pbr_maps": 0,
+    "bytes": 691812
+  },
+  "winter": {
+    "triangles": 188448,
+    "masked": 35,
+    "pbr_maps": 19,
+    "bytes": 8458520
+  },
+  "spring": {
+    "triangles": 168176,
+    "masked": 46,
+    "pbr_maps": 19,
+    "bytes": 8246492
+  },
+  "summer": {
+    "triangles": 156152,
+    "masked": 46,
+    "pbr_maps": 19,
+    "bytes": 7677860
+  },
+  "autumn": {
+    "triangles": 151776,
+    "masked": 46,
+    "pbr_maps": 19,
+    "bytes": 7542204
+  }
+}
