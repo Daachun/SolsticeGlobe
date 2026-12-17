@@ -11,7 +11,11 @@ assert not any(n['id'].startswith('low_') for n in manifest['nodes'])
 apk=zipfile.ZipFile(sys.argv[1]) if len(sys.argv)>1 else None
 assert manifest['window']['title']=='桌上四季水晶球'
 assert (source/'optics.bundle').stat().st_size>100000
+scenes=json.loads((source/'optics.scenes.json').read_bytes())
+assert scenes['activeScenePath'] in {s['bundlePath'] for s in scenes['scenes']}
 if apk:
+ assert apk.getinfo('assets/optics.bundle').compress_type==zipfile.ZIP_STORED,'PICO requires uncompressed AssetBundle entries'
+ assert apk.read('assets/optics.scenes.json')==(source/'optics.scenes.json').read_bytes()
  assert apk.read('assets/optics.bundle')==(source/'optics.bundle').read_bytes()
  assert set(n for n in apk.namelist() if n.endswith('.glb'))=={'assets/'+n['mesh']['path'] for n in manifest['nodes']}
  for n in apk.namelist():

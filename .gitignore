@@ -30,7 +30,6 @@
 
 !/vibelab.yaml
 /assets/
-/.vibelab/
 !/evidence/hero.jpg
 !/evidence/*.gif
 !/evidence/*.jpg
@@ -38,3 +37,4 @@
 !/promos/*.mp4
 
 /app/src/main/assets/assets/low_*.glb
+.vibelab/

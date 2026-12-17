@@ -1,0 +1,44 @@
+app:
+  id: "7720264392226537535"
+  name: 桌上四季水晶球
+  slogan: 转动桌上的水晶球，看四季更替，等一位小访客来到窗前。
+  description: |-
+    【PICO Space Program 参赛作品】
+
+    把一间亮着灯的小木屋摆在桌边。隔着玻璃，屋顶的雪还没化，烟囱里已经飘起了白烟。轻按底座上的花朵，积雪和松枝沿着一道微光散开，粉色的花瓣落在门前。稍等一会儿，屋顶上方会打开一扇小小的门。换个角度看，门里的云层也会跟着移动。
+
+    - **四季来客**　春天有蝴蝶，夏天有游过屋顶的鲸鱼，秋天有猫头鹰。冬夜里，驯鹿拉着雪橇飞过圣诞树。
+    - **天气与云朵**　再点一次当前季节的图案，可以开关天气。划过云团，看云絮随气流散开。
+    - **伸手探索**　单手拖动球身，双手可以同时缩放和旋转。轻点玻璃召唤访客，雪橇飞过时再点一下，看看礼物落在哪里。
+
+    用系统窗口把手让底座与桌面齐平。把它放在书桌一角，工作间隙看一场雪，或把喜欢的季节转给身边的人看。底座上的「i」可以打开可拖动的中文说明卡。
+  tags:
+    - vibelab_server_vibe_app_tag_social_lifestyle
+  category: application
+  icon: assets/icon.jpg
+  landscape: assets/landscape.jpg
+  detail_images:
+    - assets/detail-1.jpg
+    - assets/detail-2.jpg
+    - assets/detail-3.jpg
+    - assets/detail-4.jpg
+    - assets/detail-5.jpg
+  videos:
+    - file: assets/demo.mp4
+      cover: assets/demo-cover.jpg
+version:
+  name: V1.0.0
+  notes: |-
+    - 新增四季微景和四枚发光徽章，切换时，季节色的光沿着屋顶和树梢逐渐散开。
+    - 新增四组访客动画、传送门和雪橇投礼物互动。
+    - 支持单手旋转、双手缩放旋转、天气开关和拨云。
+    - 四季固定使用高精度模型，玻璃与泛光材质采用原样打包。
+build:
+  repo_url: https://github.com/Daachun/SolsticeGlobe
+  repo_visibility: public
+  tech_stack: android_spatial
+  ai_tool: Codex CLI
+  ai_model: GPT-6
+  features:
+    - none
+  teammates: []
